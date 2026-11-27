@@ -1,0 +1,6 @@
+package com.testai.pro;
+import android.app.*;import android.os.*;import android.content.*;import android.media.projection.*;import android.media.*;import android.graphics.*;import android.hardware.display.*;import android.widget.*;import java.io.*;
+public class CaptureActivity extends Activity {
+protected void onCreate(Bundle b){super.onCreate(b);new AlertDialog.Builder(this).setTitle("Test AI Pro").setMessage("Сделать снимок экрана и открыть меню отправки? Передавай только разрешённые учебные материалы.").setPositiveButton("Снимок",(d,w)->startActivityForResult(getSystemService(MediaProjectionManager.class).createScreenCaptureIntent(),7)).setNegativeButton("Отмена",(d,w)->finish()).setNeutralButton("Выключить",(d,w)->{stopService(new Intent(this,BubbleService.class));finish();}).setOnCancelListener(d->finish()).show();}
+protected void onActivityResult(int r,int c,Intent data){super.onActivityResult(r,c,data);if(r!=7||c!=RESULT_OK||data==null){finish();return;}Intent i=new Intent(this,ScreenService.class);i.putExtra("code",c);i.putExtra("data",data);if(Build.VERSION.SDK_INT>=26)startForegroundService(i);else startService(i);finish();}
+}
