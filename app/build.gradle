@@ -1,2 +1,2 @@
 plugins { id 'com.android.application' version '8.7.3' }
-android { namespace 'com.testai.pro'; compileSdk 35; defaultConfig { applicationId 'com.testai.pro'; minSdk 23; targetSdk 32; versionCode 7; versionName '4.3' } }
+android { namespace 'com.testai.pro'; compileSdk 35; defaultConfig { applicationId 'com.testai.pro'; minSdk 23; targetSdk 32; versionCode 8; versionName '4.4' } }
